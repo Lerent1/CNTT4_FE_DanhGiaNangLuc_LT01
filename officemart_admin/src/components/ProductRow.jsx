@@ -1,9 +1,19 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { categoryNames } from '../data/sample';
 
-export default function ProductRow({ product, onEdit, onDelete }) {
+export default function ProductRow({ product, onEdit, onDelete, categoryName }) {
+  const navigate = useNavigate();
   const formattedPrice = (product.price || 0).toLocaleString('vi-VN') + ' ₫';
-  const categoryLabel = categoryNames[product.category] || product.category;
+  const categoryLabel = categoryName || categoryNames[product.category] || product.category;
+
+  const handleEdit = () => {
+    if (onEdit) {
+      onEdit(product);
+    } else {
+      navigate(`/products/${product.id}/edit`);
+    }
+  };
 
   return (
     <tr data-testid="product-row" className="product-row">
@@ -31,7 +41,7 @@ export default function ProductRow({ product, onEdit, onDelete }) {
           type="button"
           className="btn-action btn-edit"
           data-testid="edit-button"
-          onClick={() => onEdit && onEdit(product)}
+          onClick={handleEdit}
         >
           Sửa
         </button>

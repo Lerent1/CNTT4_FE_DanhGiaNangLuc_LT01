@@ -1,7 +1,14 @@
 import React from 'react';
 import ProductRow from './ProductRow';
 
-export default function ProductTable({ products = [], onEdit, onDelete }) {
+export default function ProductTable({ products = [], categories = [], onEdit, onDelete }) {
+  const categoryMap = Array.isArray(categories)
+    ? categories.reduce((acc, cat) => {
+        acc[cat.id] = cat.name;
+        return acc;
+      }, {})
+    : {};
+
   return (
     <div className="table-responsive">
       <table className="product-table" data-testid="product-table">
@@ -21,6 +28,7 @@ export default function ProductTable({ products = [], onEdit, onDelete }) {
             <ProductRow
               key={product.id}
               product={product}
+              categoryName={categoryMap[product.category]}
               onEdit={onEdit}
               onDelete={onDelete}
             />
